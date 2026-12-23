@@ -1,0 +1,211 @@
+:root {
+  color-scheme: light;
+  --ink: #171a19;
+  --paper: #f4f3ef;
+  --muted: #777a75;
+  --green: #49675c;
+  --lime: #d3eb84;
+  --line: #deded7;
+  --display: "Manrope", "Arial", sans-serif;
+  --body: "DM Sans", "Arial", sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 85px; }
+body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(--body); -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.topline { height: 34px; padding: 0 6.1%; display: flex; align-items: center; justify-content: space-between; color: #d7d9d4; background: #111313; font-size: 9px; font-weight: 700; letter-spacing: .16em; }
+.local-time { display: flex; align-items: center; gap: 9px; color: #b6b9b2; letter-spacing: .13em; }
+.live-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 9px #d3eb8480; }
+.site-header { height: 84px; padding: 0 6.1%; display: flex; align-items: center; justify-content: space-between; background: var(--paper); position: relative; z-index: 4; }
+.wordmark { display: inline-flex; align-items: center; gap: 11px; }
+.brand-mark { width: 32px; height: 32px; display: grid; place-items: center; border: 1px solid #989a92; border-radius: 50%; color: var(--green); font-size: 16px; }
+.brand-name { display: flex; flex-direction: column; font-size: 11px; font-weight: 800; letter-spacing: .12em; line-height: 1.4; }
+.brand-name small { color: #84867f; font-size: 8px; font-weight: 600; letter-spacing: .16em; }
+.primary-nav { display: flex; align-items: center; gap: 34px; font-size: 11px; font-weight: 600; }
+.primary-nav > a:not(.nav-cta) { transition: color .2s ease; }
+.primary-nav > a:not(.nav-cta):hover { color: var(--green); }
+.nav-cta { padding: 13px 17px; color: white; background: var(--ink); transition: background .2s ease; }
+.nav-cta:hover { background: var(--green); }
+.nav-cta span { padding-left: 9px; color: var(--lime); }
+.menu-toggle { display: none; }
+.hero { position: relative; height: min(670px, 72vw); min-height: 510px; overflow: hidden; color: white; background: #242927; }
+.hero-image,.hero-shade { position: absolute; inset: 0; }
+.hero-image { background: url("https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=2200&q=85") center 48% / cover no-repeat; transform: scale(1.015); animation: hero-arrive 1.2s ease-out both; }
+.hero-shade { background: linear-gradient(90deg, rgba(13,17,17,.76) 0%, rgba(13,17,17,.48) 40%, rgba(13,17,17,.02) 100%), linear-gradient(0deg, rgba(13,17,17,.22), transparent 35%); }
+.hero-copy { position: absolute; top: 50%; left: 12.2%; transform: translateY(-45%); }
+.eyebrow,.destination-kicker,.join-kicker { display: flex; align-items: center; gap: 11px; font-size: 9px; font-weight: 700; letter-spacing: .19em; }
+.eyebrow { color: #e2e4dc; }
+.eyebrow-line { display: inline-block; width: 25px; height: 1px; background: var(--lime); }
+h1,h2,h3,p { margin-top: 0; }
+h1,h2,h3 { font-family: var(--display); }
+.hero h1 { margin: 23px 0 18px; font-size: clamp(58px, 7.8vw, 106px); font-weight: 500; letter-spacing: -.075em; line-height: .96; }
+h1 em,h2 em { font-family: Georgia, serif; font-weight: 400; }
+.hero h1 em { color: var(--lime); }
+.hero-intro { margin-bottom: 29px; color: #e3e3df; font-size: 13px; line-height: 1.8; }
+.button { min-height: 48px; display: inline-flex; align-items: center; justify-content: space-between; gap: 37px; padding: 0 18px; font-size: 11px; font-weight: 700; transition: background .2s ease, color .2s ease, transform .2s ease; }
+.button:hover { transform: translateY(-2px); }
+.button-light { color: var(--ink); background: var(--paper); }
+.button-light:hover { background: var(--lime); }
+.button-light span { color: var(--green); font-size: 15px; }
+.hero-note { position: absolute; left: 6.1%; right: 6.1%; bottom: 26px; display: flex; justify-content: space-between; color: #f1f0eb; font-size: 8px; font-weight: 700; letter-spacing: .17em; }
+.hero-note span:first-child { color: var(--lime); }
+.hero-side-label { position: absolute; right: 24px; top: 50%; writing-mode: vertical-rl; color: #e4e3de; font-size: 8px; letter-spacing: .16em; }
+.section-wrap { padding-right: 12.2%; padding-left: 12.2%; }
+.intro { display: grid; grid-template-columns: 1fr 2.45fr; gap: 30px; padding-top: 112px; padding-bottom: 118px; }
+.intro-label { display: flex; align-items: flex-start; gap: 12px; color: #71736d; font-size: 8px; font-weight: 700; letter-spacing: .15em; }
+.section-number { color: var(--green); font-variant-numeric: tabular-nums; }
+.intro h2,.heading-row h2,.flight-heading h2,.join h2 { margin: -8px 0 30px; font-size: clamp(36px, 4.3vw, 56px); font-weight: 500; letter-spacing: -.065em; line-height: 1.07; }
+.intro h2 em,.heading-row h2 em { color: var(--green); }
+.intro-bottom { display: flex; align-items: flex-end; justify-content: space-between; gap: 28px; }
+.intro-bottom p,.destination-card p,.heading-row > p,.join-copy > p { max-width: 425px; margin: 0; color: #686b65; font-size: 12px; line-height: 1.85; }
+.text-link { padding-bottom: 5px; border-bottom: 1px solid #aeb1a6; white-space: nowrap; font-size: 10px; font-weight: 700; }
+.text-link span { padding-left: 11px; color: var(--green); }
+.destination { height: 440px; position: relative; overflow: hidden; background: #333d39; }
+.destination-photo { position: absolute; inset: 0; background: url("https://images.unsplash.com/photo-1469521669194-babb45599def?auto=format&fit=crop&w=1900&q=85") center 54% / cover no-repeat; }
+.destination::after { position: absolute; inset: 0; content: ""; background: linear-gradient(90deg, rgba(13,17,16,.55), transparent 80%); }
+.destination-card { position: absolute; z-index: 1; top: 50%; left: 12.2%; width: 330px; padding: 35px 36px 29px; transform: translateY(-50%); background: var(--paper); }
+.destination-kicker { color: var(--green); font-size: 8px; }
+.destination-card h2 { margin: 23px 0 15px; font-size: 43px; font-weight: 500; letter-spacing: -.065em; line-height: 1; }
+.destination-card h2 em { color: var(--green); }
+.destination-card p { font-size: 11px; }
+.destination-coordinate { display: block; margin-top: 22px; color: #797b75; font-size: 8px; font-weight: 600; letter-spacing: .13em; }
+.photo-caption { position: absolute; z-index: 1; right: 6.1%; bottom: 24px; color: white; font-size: 8px; font-weight: 700; letter-spacing: .16em; }
+.fleet { padding-top: 110px; padding-bottom: 115px; }
+.section-heading { margin-bottom: 35px; }
+.heading-row { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 26px; }
+.heading-row h2 { margin: 0; }
+.heading-row > p { margin: 0 0 5px; font-size: 11px; }
+.fleet-grid { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 15px; }
+.aircraft-card { min-width: 0; }
+.aircraft-image { height: 210px; background-color: #d8d9d4; background-size: cover; background-position: center; transition: background-size .4s ease, filter .3s ease; filter: saturate(.78); }
+.aircraft-card:hover .aircraft-image { filter: saturate(1); }
+.aircraft-787 { background-image: url("https://images.unsplash.com/photo-1556388158-158ea5ccacbd?auto=format&fit=crop&w=1000&q=80"); }
+.aircraft-a320 { background-image: url("https://images.unsplash.com/photo-1542296332-2e4473faf563?auto=format&fit=crop&w=900&q=80"); }
+.aircraft-777 { background-image: url("https://images.unsplash.com/photo-1517479149777-5f3b1511d5ad?auto=format&fit=crop&w=900&q=80"); }
+.aircraft-details { position: relative; padding: 16px 3px 4px; border-bottom: 1px solid var(--line); }
+.aircraft-details > span:first-child { color: #777a73; font-size: 8px; font-weight: 600; letter-spacing: .13em; }
+.aircraft-details h3 { margin: 8px 0 11px; font-size: 17px; font-weight: 600; letter-spacing: -.04em; }
+.aircraft-arrow { position: absolute; right: 5px; bottom: 12px; color: var(--green); font-size: 15px; }
+.fleet-caption { margin: 16px 0 0; color: #85877f; font-size: 8px; letter-spacing: .12em; }
+.flight-board { padding: 100px 12.2% 102px; color: #eceee9; background: #1d2825; }
+.flight-inner { display: grid; grid-template-columns: .82fr 1.5fr; gap: 8%; }
+.flight-board .intro-label { color: #b7bcb4; }
+.flight-board .section-number { color: var(--lime); }
+.flight-heading h2 { margin: 33px 0 18px; font-size: clamp(38px, 4.3vw, 54px); }
+.flight-heading h2 em { color: var(--lime); }
+.flight-heading > p { margin-bottom: 26px; color: #b9bdb6; font-size: 11px; line-height: 1.8; }
+.flight-board .text-link { border-color: #778078; }
+.flight-board .text-link span { color: var(--lime); }
+.flight-list-header,.flight-row { display: grid; grid-template-columns: .7fr 1.4fr .95fr 1fr; align-items: center; column-gap: 13px; }
+.flight-list-header { min-height: 38px; border-bottom: 1px solid #59615c; color: #a4aaa2; font-size: 8px; font-weight: 700; letter-spacing: .13em; }
+.flight-row { min-height: 89px; border-bottom: 1px solid #45504a; }
+.flight-number { color: var(--lime); font-size: 11px; font-weight: 700; }
+.flight-route { display: grid; grid-template-columns: auto 27px auto; align-items: center; column-gap: 7px; }
+.flight-route strong { font-family: var(--display); font-size: 13px; letter-spacing: .02em; }
+.flight-route i { height: 1px; position: relative; background: #a9b0a7; }
+.flight-route i::after { position: absolute; right: 0; top: -3px; width: 6px; height: 6px; border-top: 1px solid #a9b0a7; border-right: 1px solid #a9b0a7; transform: rotate(45deg); content: ""; }
+.flight-route small { grid-column: 1 / -1; margin-top: 5px; color: #adb2aa; font-size: 8px; }
+.flight-time { font-size: 12px; font-weight: 700; }
+.flight-time small { display: block; margin-top: 5px; color: #a8ada5; font-size: 7px; letter-spacing: .1em; }
+.flight-status { display: flex; align-items: center; gap: 7px; color: var(--lime); font-size: 7px; font-weight: 700; letter-spacing: .08em; }
+.flight-status > span { width: 5px; height: 5px; border-radius: 50%; background: var(--lime); }
+.status-planned { color: #c1c7bd; }
+.status-planned > span { background: #9da69b; }
+.schedule-note { margin: 17px 0 0; color: #a4aaa2; font-size: 9px; line-height: 1.7; }
+.join { min-height: 390px; position: relative; display: flex; align-items: center; justify-content: space-between; overflow: hidden; padding-top: 72px; padding-bottom: 72px; }
+.join-decoration { position: absolute; right: 26%; bottom: -182px; color: #e9e9e1; font-family: Georgia,serif; font-size: 500px; line-height: 1; pointer-events: none; }
+.join-copy,.join-aside { position: relative; z-index: 1; }
+.join-kicker { color: var(--green); font-size: 8px; }
+.join h2 { margin: 22px 0 14px; font-size: 53px; }
+.join h2 em { color: var(--green); }
+.join-copy > p { margin-bottom: 24px; font-size: 11px; }
+.button-dark { color: white; background: var(--ink); }
+.button-dark:hover { background: var(--green); }
+.button-dark span { color: var(--lime); font-size: 15px; }
+.join-aside { display: flex; flex-direction: column; align-items: flex-end; gap: 30px; color: #61665f; font-size: 9px; font-weight: 700; letter-spacing: .15em; line-height: 1.9; text-align: right; }
+.join-aside-mark { color: var(--green); font-size: 24px; }
+.site-footer { position: relative; min-height: 190px; display: grid; grid-template-columns: 1fr 1.4fr 1fr; align-items: start; padding: 40px 6.1% 55px; color: #d5d8d1; background: #111313; }
+.footer-brand .brand-mark { color: var(--lime); border-color: #71786f; }
+.footer-brand .brand-name small { color: #92978e; }
+.site-footer > p { margin: 4px 0 0; color: #a4a8a0; font-size: 9px; line-height: 1.8; }
+.back-top { justify-self: end; margin-top: 5px; font-size: 8px; font-weight: 700; letter-spacing: .14em; }
+.back-top span { margin-left: 10px; color: var(--lime); }
+.footer-bottom { position: absolute; right: 6.1%; bottom: 19px; left: 6.1%; display: flex; justify-content: space-between; padding-top: 14px; border-top: 1px solid #343936; color: #858b82; font-size: 7px; font-weight: 600; letter-spacing: .12em; }
+@keyframes hero-arrive { from { opacity: .7; transform: scale(1.04); } to { opacity: 1; transform: scale(1.015); } }
+@media (min-width: 1400px) { .hero { height: 700px; } .section-wrap { padding-right: max(12.2%, calc((100% - 1120px)/2)); padding-left: max(12.2%, calc((100% - 1120px)/2)); } }
+@media (max-width: 900px) {
+  .primary-nav { gap: 19px; }
+  .section-wrap { padding-right: 8%; padding-left: 8%; }
+  .intro { grid-template-columns: .7fr 2fr; }
+  .destination-card { left: 8%; }
+  .flight-board { padding-right: 8%; padding-left: 8%; }
+  .flight-inner { grid-template-columns: .75fr 1.6fr; gap: 5%; }
+  .flight-list-header,.flight-row { grid-template-columns: .62fr 1.25fr .8fr 1fr; column-gap: 8px; }
+  .flight-status { font-size: 6px; }
+  .aircraft-image { height: 175px; }
+}
+@media (max-width: 650px) {
+  html { scroll-padding-top: 68px; }
+  .topline { height: 30px; padding: 0 5%; font-size: 7px; }
+  .local-time { gap: 6px; }
+  .site-header { height: 68px; padding: 0 5%; }
+  .brand-mark { width: 29px; height: 29px; }
+  .brand-name { font-size: 10px; }
+  .menu-toggle { width: 38px; height: 38px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; border: 1px solid #d5d6d0; background: transparent; cursor: pointer; }
+  .menu-toggle > span:not(.sr-only) { width: 16px; height: 1px; background: var(--ink); }
+  .primary-nav { position: absolute; top: 68px; right: 0; left: 0; display: none; flex-direction: column; align-items: stretch; gap: 0; padding: 8px 5% 17px; background: var(--paper); box-shadow: 0 14px 18px #11131312; }
+  .primary-nav.is-open { display: flex; }
+  .primary-nav > a:not(.nav-cta) { padding: 13px 0; border-bottom: 1px solid var(--line); }
+  .nav-cta { margin-top: 13px; text-align: center; }
+  .hero { height: 650px; min-height: 0; max-height: 83svh; }
+  .hero-image { background-position: 57% center; }
+  .hero-shade { background: linear-gradient(90deg, rgba(13,17,17,.72), rgba(13,17,17,.22)), linear-gradient(0deg, rgba(13,17,17,.3), transparent 45%); }
+  .hero-copy { left: 8%; }
+  .hero h1 { font-size: clamp(59px, 14vw, 84px); }
+  .hero-intro { font-size: 12px; }
+  .hero-side-label { right: 11px; font-size: 7px; }
+  .hero-note { right: 5%; left: 5%; bottom: 20px; font-size: 7px; }
+  .section-wrap { padding-right: 7%; padding-left: 7%; }
+  .intro { display: block; padding-top: 76px; padding-bottom: 79px; }
+  .intro-content { margin-top: 31px; }
+  .intro h2,.heading-row h2 { font-size: 41px; }
+  .intro-bottom { align-items: flex-start; flex-direction: column; gap: 19px; }
+  .intro-bottom p { font-size: 11px; }
+  .destination { height: 470px; }
+  .destination-photo { background-position: 57% center; }
+  .destination-card { left: 7%; width: min(330px, 86%); padding: 29px 27px 24px; }
+  .photo-caption { right: 7%; bottom: 18px; font-size: 7px; }
+  .fleet { padding-top: 78px; padding-bottom: 80px; }
+  .heading-row { align-items: flex-start; flex-direction: column; gap: 13px; margin-top: 25px; }
+  .heading-row > p { font-size: 10px; }
+  .fleet-grid { grid-template-columns: 1fr 1fr; gap: 20px 12px; }
+  .aircraft-wide { grid-column: 1 / -1; }
+  .aircraft-image { height: 155px; }
+  .aircraft-wide .aircraft-image { height: 205px; }
+  .aircraft-details h3 { font-size: 15px; }
+  .flight-board { padding: 76px 7% 78px; }
+  .flight-inner { display: block; }
+  .flight-heading { margin-bottom: 36px; }
+  .flight-heading h2 { margin-top: 28px; font-size: 44px; }
+  .flight-list-header,.flight-row { grid-template-columns: .58fr 1.25fr .76fr; }
+  .flight-list-header > :last-child,.flight-row > :last-child { display: none; }
+  .flight-row { min-height: 83px; }
+  .flight-route { column-gap: 5px; }
+  .flight-route strong { font-size: 12px; }
+  .flight-route i { width: 19px; }
+  .flight-number { font-size: 10px; }
+  .flight-time { font-size: 11px; }
+  .join { min-height: 400px; padding-top: 70px; padding-bottom: 70px; }
+  .join-decoration { right: 0; bottom: -115px; font-size: 350px; }
+  .join h2 { font-size: 47px; }
+  .join-aside { display: none; }
+  .site-footer { grid-template-columns: 1fr auto; gap: 20px 10px; padding: 32px 7% 58px; }
+  .site-footer > p { grid-column: 1 / -1; grid-row: 2; }
+  .footer-bottom { right: 7%; left: 7%; font-size: 6px; letter-spacing: .07em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,*::before,*::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
