@@ -88,7 +88,7 @@ h1 em,h2 em { font-family: var(--display); font-style: normal; font-weight: 600;
 .aircraft-card:hover .aircraft-image { filter: saturate(1); }
 .aircraft-787 { background-image: url("assets/air-new-zealand-787-9.webp"); background-position: center; }
 .aircraft-a320 { background-image: url("assets/air-new-zealand-a320neo.webp"); background-position: center; }
-.aircraft-777 { background-image: url("assets/ptfs-terminal-lineup.png"); background-position: 80% 56%; }
+.aircraft-777 { background-image: url("assets/air-new-zealand-777-300er.webp"); background-position: center; }
 .aircraft-details { position: relative; padding: 16px 3px 4px; border-bottom: 1px solid var(--line); }
 .aircraft-details > span:first-child { color: #777a73; font-size: 8px; font-weight: 600; letter-spacing: .13em; }
 .aircraft-details h3 { margin: 8px 0 11px; font-size: 17px; font-weight: 700; letter-spacing: -.04em; }
