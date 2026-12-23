@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111111">
+    <meta name="description" content="Explore the Air New Zealand virtual fleet and community aircraft in PTFS.">
+    <title>The Fleet | Air New Zealand PTFS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <div class="topline">
+      <span>YOUR ADVENTURE STARTS HERE</span>
+      <span class="local-time"><span class="live-dot"></span> AOTEAROA <time id="nz-time">--:--</time></span>
+    </div>
+    <header class="site-header">
+      <a class="wordmark" href="index.html" aria-label="Air New Zealand PTFS home">
+        <img class="brand-logo" src="assets/air-new-zealand-logo.png" alt="">
+        <span class="brand-name">AIR NEW ZEALAND<small>PTFS · VIRTUAL AIRLINE</small></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav"><span></span><span></span><span class="sr-only">Open menu</span></button>
+      <nav id="primary-nav" class="primary-nav" aria-label="Main navigation">
+        <a href="our-story.html">Our story</a>
+        <a href="fleet.html" aria-current="page">The fleet</a>
+        <a href="flights.html">Flight board</a>
+        <a class="nav-cta" href="join.html">Come fly with us <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+    <main>
+      <section class="interior-hero interior-hero-fleet">
+        <div class="interior-hero-image" role="img" aria-label="Virtual passenger aircraft lined up on the apron"></div>
+        <div class="interior-hero-shade"></div>
+        <div class="interior-hero-copy">
+          <span class="page-kicker">02 / THE FLEET</span>
+          <h1>Choose your<br><em>window seat.</em></h1>
+          <p>From quick hops across the Tasman to big days in the air, find a plane that fits the flight.</p>
+        </div>
+      </section>
+      <section class="editorial-section">
+        <div class="editorial-heading">
+          <div><span class="page-kicker page-kicker-muted">OUR VIRTUAL HANGAR</span><h2>Built for every<br><em>kind of journey.</em></h2></div>
+          <p>Aircraft availability and liveries can vary by PTFS session. These are familiar types you may see on a community flight.</p>
+        </div>
+        <div class="fleet-page-grid">
+          <article class="fleet-page-card">
+            <img src="assets/ptfs-golden-hour.png" alt="Air New Zealand aircraft at the airport at sunset" loading="lazy">
+            <div class="fleet-page-card-body"><span>LONG HAUL / WIDE BODY</span><h3>Boeing 787-9</h3><p>A modern long-range favourite for crossing oceans and watching the light change above the clouds.</p></div>
+          </article>
+          <article class="fleet-page-card">
+            <img src="assets/ptfs-terminal-lineup.png" alt="Virtual airline aircraft lined up before departure" loading="lazy">
+            <div class="fleet-page-card-body"><span>LONG HAUL / WIDE BODY</span><h3>Boeing 777-300ER</h3><p>A big-journey classic, ready for the long leg and the steady climb out of the bay.</p></div>
+          </article>
+          <article class="fleet-page-card">
+            <img src="assets/ptfs-terminal-lineup.png" alt="Aircraft waiting together on the PTFS apron" loading="lazy">
+            <div class="fleet-page-card-body"><span>SHORT HAUL / NARROW BODY</span><h3>Airbus A320neo</h3><p>For regional routes, quick turnarounds and seeing a little more of the map in one session.</p></div>
+          </article>
+        </div>
+        <div class="note-box">The aircraft photos on this site are screenshots from our PTFS sessions. Aircraft models and airline operations are part of the simulator experience.</div>
+      </section>
+      <section class="image-story">
+        <div class="image-story-photo" role="img" aria-label="Sunset over an Air New Zealand virtual aircraft"></div>
+        <div class="image-story-copy">
+          <span class="destination-kicker">NEXT STOP: YOUR PICK</span>
+          <h2>The best seat<br>is the one <em>you fly.</em></h2>
+          <p>Pick a flight from the board and meet the crew at departure. The aircraft is just the beginning.</p>
+          <a class="text-link" href="flights.html">Browse upcoming flights <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <a class="wordmark footer-brand" href="index.html"><img class="brand-logo" src="assets/air-new-zealand-logo.png" alt=""><span class="brand-name">AIR NEW ZEALAND<small>PTFS · VIRTUAL AIRLINE</small></span></a>
+      <p>An independent virtual airline community.<br>Not affiliated with Air New Zealand or Roblox Corporation.</p>
+      <a class="back-top" href="index.html">BACK TO HOME <span aria-hidden="true">↑</span></a>
+      <div class="footer-bottom"><span>© 2026 AIR NEW ZEALAND PTFS COMMUNITY</span><span>MADE FOR THE LOVE OF FLIGHT</span></div>
+    </footer>
+  </body>
+</html>

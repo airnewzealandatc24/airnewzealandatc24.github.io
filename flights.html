@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111111">
+    <meta name="description" content="Find the next Air New Zealand PTFS community flight and its route.">
+    <title>Flight Board | Air New Zealand PTFS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <div class="topline">
+      <span>YOUR ADVENTURE STARTS HERE</span>
+      <span class="local-time"><span class="live-dot"></span> AOTEAROA <time id="nz-time">--:--</time></span>
+    </div>
+    <header class="site-header">
+      <a class="wordmark" href="index.html" aria-label="Air New Zealand PTFS home">
+        <img class="brand-logo" src="assets/air-new-zealand-logo.png" alt="">
+        <span class="brand-name">AIR NEW ZEALAND<small>PTFS · VIRTUAL AIRLINE</small></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav"><span></span><span></span><span class="sr-only">Open menu</span></button>
+      <nav id="primary-nav" class="primary-nav" aria-label="Main navigation">
+        <a href="our-story.html">Our story</a>
+        <a href="fleet.html">The fleet</a>
+        <a href="flights.html" aria-current="page">Flight board</a>
+        <a class="nav-cta" href="join.html">Come fly with us <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+    <main>
+      <section class="interior-hero interior-hero-flights">
+        <div class="interior-hero-image" role="img" aria-label="A lineup of aircraft in the golden evening light"></div>
+        <div class="interior-hero-shade"></div>
+        <div class="interior-hero-copy">
+          <span class="page-kicker">03 / FLIGHT BOARD</span>
+          <h1>Meet us<br><em>at the gate.</em></h1>
+          <p>Pick a route, bring your favourite aircraft and come share a few miles with the crew.</p>
+        </div>
+      </section>
+      <section class="editorial-section flight-page-board">
+        <div class="flight-heading">
+          <div class="intro-label"><span class="section-number">03</span><span>UPCOMING COMMUNITY FLIGHTS</span></div>
+          <h2>Where to<br><em>next?</em></h2>
+          <p>Example weekly routes for the community. Confirm the next session with the crew before departure.</p>
+          <a class="text-link" href="join.html">How to join <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="flight-list" aria-label="Illustrative upcoming community flights">
+          <div class="flight-list-header"><span>FLIGHT</span><span>ROUTE</span><span>DEPARTURE</span><span>STATUS</span></div>
+          <article class="flight-row">
+            <span class="flight-number">NZ 101</span>
+            <span class="flight-route"><strong>AKL</strong><i></i><strong>SYD</strong><small>Auckland&nbsp; → &nbsp;Sydney</small></span>
+            <span class="flight-time">18:00 <small>SATURDAY · UTC</small></span>
+            <span class="flight-status"><span></span> BOARDING SOON</span>
+          </article>
+          <article class="flight-row">
+            <span class="flight-number">NZ 6</span>
+            <span class="flight-route"><strong>AKL</strong><i></i><strong>LAX</strong><small>Auckland&nbsp; → &nbsp;Los Angeles</small></span>
+            <span class="flight-time">19:30 <small>SATURDAY · UTC</small></span>
+            <span class="flight-status status-planned"><span></span> SCHEDULED</span>
+          </article>
+          <article class="flight-row">
+            <span class="flight-number">NZ 24</span>
+            <span class="flight-route"><strong>WLG</strong><i></i><strong>AKL</strong><small>Wellington&nbsp; → &nbsp;Auckland</small></span>
+            <span class="flight-time">17:00 <small>SUNDAY · UTC</small></span>
+            <span class="flight-status status-planned"><span></span> SCHEDULED</span>
+          </article>
+          <p class="schedule-note">Community flight times are illustrative, not live bookings. Routes and times may change between sessions.</p>
+        </div>
+      </section>
+      <section class="editorial-section">
+        <div class="join-callout">
+          <h2>Got your route? Come fly with us.</h2>
+          <a class="button button-light" href="join.html">How to join the crew <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <a class="wordmark footer-brand" href="index.html"><img class="brand-logo" src="assets/air-new-zealand-logo.png" alt=""><span class="brand-name">AIR NEW ZEALAND<small>PTFS · VIRTUAL AIRLINE</small></span></a>
+      <p>An independent virtual airline community.<br>Not affiliated with Air New Zealand or Roblox Corporation.</p>
+      <a class="back-top" href="index.html">BACK TO HOME <span aria-hidden="true">↑</span></a>
+      <div class="footer-bottom"><span>© 2026 AIR NEW ZEALAND PTFS COMMUNITY</span><span>MADE FOR THE LOVE OF FLIGHT</span></div>
+    </footer>
+  </body>
+</html>
