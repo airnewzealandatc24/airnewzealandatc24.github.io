@@ -21,7 +21,7 @@ button { font: inherit; }
 .live-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 9px #d3eb8480; }
 .site-header { height: 84px; padding: 0 6.1%; display: flex; align-items: center; justify-content: space-between; background: var(--paper); position: relative; z-index: 4; }
 .wordmark { display: inline-flex; align-items: center; gap: 11px; }
-.brand-mark { width: 32px; height: 32px; display: grid; place-items: center; border: 1px solid #989a92; border-radius: 50%; color: var(--green); font-size: 16px; }
+.brand-logo { width: 36px; height: 36px; flex: none; object-fit: contain; filter: invert(1); }
 .brand-name { display: flex; flex-direction: column; font-size: 11px; font-weight: 800; letter-spacing: .12em; line-height: 1.4; }
 .brand-name small { color: #84867f; font-size: 8px; font-weight: 600; letter-spacing: .16em; }
 .primary-nav { display: flex; align-items: center; gap: 34px; font-size: 11px; font-weight: 600; }
@@ -128,7 +128,7 @@ h1 em,h2 em { font-family: Georgia, serif; font-weight: 400; }
 .join-aside { display: flex; flex-direction: column; align-items: flex-end; gap: 30px; color: #61665f; font-size: 9px; font-weight: 700; letter-spacing: .15em; line-height: 1.9; text-align: right; }
 .join-aside-mark { color: var(--green); font-size: 24px; }
 .site-footer { position: relative; min-height: 190px; display: grid; grid-template-columns: 1fr 1.4fr 1fr; align-items: start; padding: 40px 6.1% 55px; color: #d5d8d1; background: #111313; }
-.footer-brand .brand-mark { color: var(--lime); border-color: #71786f; }
+.footer-brand .brand-logo { filter: none; }
 .footer-brand .brand-name small { color: #92978e; }
 .site-footer > p { margin: 4px 0 0; color: #a4a8a0; font-size: 9px; line-height: 1.8; }
 .back-top { justify-self: end; margin-top: 5px; font-size: 8px; font-weight: 700; letter-spacing: .14em; }
@@ -152,7 +152,7 @@ h1 em,h2 em { font-family: Georgia, serif; font-weight: 400; }
   .topline { height: 30px; padding: 0 5%; font-size: 7px; }
   .local-time { gap: 6px; }
   .site-header { height: 68px; padding: 0 5%; }
-  .brand-mark { width: 29px; height: 29px; }
+  .brand-logo { width: 33px; height: 33px; }
   .brand-name { font-size: 10px; }
   .menu-toggle { width: 38px; height: 38px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; border: 1px solid #d5d6d0; background: transparent; cursor: pointer; }
   .menu-toggle > span:not(.sr-only) { width: 16px; height: 1px; background: var(--ink); }
