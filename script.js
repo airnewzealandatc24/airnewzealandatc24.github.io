@@ -26,3 +26,84 @@ const updateNewZealandTime = () => {
 
 updateNewZealandTime();
 setInterval(updateNewZealandTime, 60_000);
+
+const flightBoards = document.querySelectorAll("[data-flight-board]");
+const getFlightApiUrl = () =>
+  document.querySelector('meta[name="flight-api-url"]')?.content.trim();
+
+const createFlightRow = (flight) => {
+  const row = document.createElement("article");
+  row.className = "flight-row";
+
+  const number = document.createElement("span");
+  number.className = "flight-number";
+  number.textContent = flight.flight;
+
+  const route = document.createElement("span");
+  route.className = "flight-route";
+  const airports = flight.route.split("→").map((airport) => airport.trim());
+  if (airports.length === 2) {
+    const origin = document.createElement("strong");
+    origin.textContent = airports[0];
+    const arrow = document.createElement("i");
+    arrow.setAttribute("aria-hidden", "true");
+    const destination = document.createElement("strong");
+    destination.textContent = airports[1];
+    const details = document.createElement("small");
+    details.textContent = flight.aircraft;
+    route.append(origin, arrow, destination, details);
+  } else {
+    route.textContent = flight.route;
+  }
+
+  const status = document.createElement("span");
+  status.className = "flight-time";
+  status.textContent = flight.status;
+
+  row.append(number, route, status);
+  return row;
+};
+
+const updateFlightBoards = async () => {
+  const flightApiUrl = getFlightApiUrl();
+  if (!flightApiUrl || flightBoards.length === 0) {
+    return;
+  }
+
+  try {
+    const response = await fetch(flightApiUrl, { cache: "no-store" });
+    if (!response.ok) {
+      throw new Error(`Flight API returned ${response.status}`);
+    }
+
+    const data = await response.json();
+    if (!Array.isArray(data.flights)) {
+      throw new Error("Flight API response did not contain a flights list");
+    }
+
+    for (const board of flightBoards) {
+      const rows = board.querySelector(".flight-board-rows");
+      const status = board.querySelector(".flight-board-status");
+      rows.replaceChildren(...data.flights.map(createFlightRow));
+      status.textContent = data.flights.length
+        ? `Updated ${new Date(data.updatedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", timeZone: "UTC", timeZoneName: "short" })}`
+        : "No flights are listed right now.";
+    }
+  } catch (error) {
+    console.error("Could not update the flight board:", error);
+    for (const board of flightBoards) {
+      board.querySelector(".flight-board-status").textContent =
+        "Unable to load the live board. Check Discord for updates.";
+    }
+  }
+};
+
+if (getFlightApiUrl() && flightBoards.length > 0) {
+  updateFlightBoards();
+  setInterval(updateFlightBoards, 15_000);
+} else if (flightBoards.length > 0) {
+  for (const board of flightBoards) {
+    board.querySelector(".flight-board-status").textContent =
+      "Live flight board is not configured yet.";
+  }
+}

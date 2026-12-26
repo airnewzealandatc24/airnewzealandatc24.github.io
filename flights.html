@@ -4,7 +4,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#111111">
-    <meta name="description" content="Example flight routes for the Air New Zealand Roblox PTFS group.">
+    <meta name="description" content="Live flight status for the Air New Zealand Roblox PTFS group.">
+    <meta name="flight-api-url" content="">
     <title>Flight Board | Air New Zealand PTFS</title>
     <link rel="icon" type="image/png" href="assets/favicon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -38,33 +39,21 @@
         <div class="interior-hero-copy">
           <span class="page-kicker">FLIGHT BOARD</span>
           <h1>Upcoming<br><em>flights.</em></h1>
-          <p>Example routes for our Roblox PTFS sessions.</p>
+          <p>Flights currently listed on our Discord board.</p>
         </div>
       </section>
       <section class="editorial-section flight-page-board">
         <div class="flight-heading">
-          <div class="intro-label"><span>SCHEDULE</span></div>
-          <h2>Routes and times.</h2>
-          <p>All times are UTC.</p>
+          <div class="intro-label"><span>FLIGHT BOARD</span></div>
+          <h2>Flight status.</h2>
+          <p>Live flight status from Discord.</p>
           <a class="text-link" href="https://discord.gg/tuEDaaEH5v">Check Discord for updates <span aria-hidden="true">↗</span></a>
         </div>
-        <div class="flight-list" aria-label="Example community flights">
-          <div class="flight-list-header"><span>FLIGHT</span><span>ROUTE</span><span>DEPARTURE</span></div>
-          <article class="flight-row">
-            <span class="flight-number">NZ 101</span>
-            <span class="flight-route"><strong>AKL</strong><i></i><strong>SYD</strong><small>Auckland&nbsp; → &nbsp;Sydney</small></span>
-            <span class="flight-time">18:00 <small>SATURDAY · UTC</small></span>
-          </article>
-          <article class="flight-row">
-            <span class="flight-number">NZ 6</span>
-            <span class="flight-route"><strong>AKL</strong><i></i><strong>LAX</strong><small>Auckland&nbsp; → &nbsp;Los Angeles</small></span>
-            <span class="flight-time">19:30 <small>SATURDAY · UTC</small></span>
-          </article>
-          <article class="flight-row">
-            <span class="flight-number">NZ 24</span>
-            <span class="flight-route"><strong>WLG</strong><i></i><strong>AKL</strong><small>Wellington&nbsp; → &nbsp;Auckland</small></span>
-            <span class="flight-time">17:00 <small>SUNDAY · UTC</small></span>
-          </article>
+        <div class="flight-list" data-flight-board aria-label="Community flights">
+          <div class="flight-list-header"><span>FLIGHT</span><span>ROUTE</span><span>STATUS</span></div>
+          <p class="schedule-note flight-board-status" role="status" aria-live="polite">Loading flight board...</p>
+          <div class="flight-board-rows"></div>
+          <p class="schedule-note">Updates automatically from Discord.</p>
         </div>
       </section>
     </main>

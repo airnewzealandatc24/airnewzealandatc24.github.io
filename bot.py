@@ -6,10 +6,12 @@ import asyncio
 import io
 import requests
 import discord
+from aiohttp import web
 from discord.ext import commands, tasks
 from discord import app_commands
 from datetime import datetime, timezone, timedelta
 from collections import Counter
+from flight_api import create_flight_api_app
 
 try:
     from dotenv import load_dotenv
@@ -65,6 +67,7 @@ class AirNZBot(commands.Bot):
         intents.members = True
         intents.message_content = True
         super().__init__(command_prefix="!", intents=intents)
+        self.flight_api_runner = None
 
     async def setup_hook(self):
         self.add_view(SeniorCareersTicketView())
@@ -72,6 +75,21 @@ class AirNZBot(commands.Bot):
         self.add_view(SupportTicketView())
         self.add_view(TicketControlView())
         self.add_view(ShopPersistentView())
+        self.flight_api_runner = web.AppRunner(
+            create_flight_api_app(lambda: flight_data)
+        )
+        await self.flight_api_runner.setup()
+        site = web.TCPSite(
+            self.flight_api_runner,
+            "0.0.0.0",
+            int(os.getenv("PORT", "8080")),
+        )
+        await site.start()
+
+    async def close(self):
+        if self.flight_api_runner:
+            await self.flight_api_runner.cleanup()
+        await super().close()
 
 bot = AirNZBot()
 
