@@ -28,6 +28,10 @@ updateNewZealandTime();
 setInterval(updateNewZealandTime, 60_000);
 
 const flightBoards = document.querySelectorAll("[data-flight-board]");
+const JSONBIN_BIN_ID = "6ae1812eac6210605a581731";
+const JSONBIN_URL = `https://api.jsonbin.io/v3/b/${JSONBIN_BIN_ID}/latest`;
+const FLIGHT_CACHE_KEY = "anz_flights_cache_v1";
+const FLIGHT_POLL_INTERVAL_MS = 60_000;
 const getFlightApiUrl = () =>
   document.querySelector('meta[name="flight-api-url"]')?.content.trim();
 
@@ -66,31 +70,70 @@ const createFlightRow = (flight) => {
 
 const updateFlightBoards = async () => {
   const flightApiUrl = getFlightApiUrl();
-  if (!flightApiUrl || flightBoards.length === 0) {
+  if (flightBoards.length === 0) {
     return;
   }
 
   try {
-    const response = await fetch(flightApiUrl, { cache: "no-store" });
-    if (!response.ok) {
-      throw new Error(`Flight API returned ${response.status}`);
-    }
+    let data;
+    let flights;
 
-    const data = await response.json();
-    if (!Array.isArray(data.flights)) {
-      throw new Error("Flight API response did not contain a flights list");
+    if (flightApiUrl) {
+      const response = await fetch(flightApiUrl, { cache: "no-store" });
+      if (!response.ok) {
+        throw new Error(`Flight API returned ${response.status}`);
+      }
+      data = await response.json();
+      flights = data.flights;
+    } else {
+      const response = await fetch(JSONBIN_URL, { cache: "no-store" });
+      if (!response.ok) {
+        throw new Error(`JSONBin returned ${response.status}`);
+      }
+      data = await response.json();
+      const flightRecord = data.record?.flights || {};
+      flights = Object.entries(flightRecord).map(([flight, details]) => ({
+        flight,
+        route: details.route || "Unknown route",
+        aircraft: details.aircraft || "Unknown",
+        status: details.status
+          ? details.status.charAt(0).toUpperCase() + details.status.slice(1)
+          : "Available",
+      }));
+      localStorage.setItem(
+        FLIGHT_CACHE_KEY,
+        JSON.stringify({ flights, savedAt: Date.now() }),
+      );
     }
 
     for (const board of flightBoards) {
       const rows = board.querySelector(".flight-board-rows");
       const status = board.querySelector(".flight-board-status");
-      rows.replaceChildren(...data.flights.map(createFlightRow));
-      status.textContent = data.flights.length
-        ? `Updated ${new Date(data.updatedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", timeZone: "UTC", timeZoneName: "short" })}`
+      if (!Array.isArray(flights)) {
+        throw new Error("Flight data did not contain a flights list");
+      }
+      rows.replaceChildren(...flights.map(createFlightRow));
+      status.textContent = flights.length
+        ? `Updated ${new Date(data.updatedAt || Date.now()).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", timeZone: "UTC", timeZoneName: "short" })}`
         : "No flights are listed right now.";
     }
   } catch (error) {
     console.error("Could not update the flight board:", error);
+    const cachedRaw = localStorage.getItem(FLIGHT_CACHE_KEY);
+    if (cachedRaw) {
+      try {
+        const cached = JSON.parse(cachedRaw);
+        if (Array.isArray(cached.flights)) {
+          for (const board of flightBoards) {
+            const rows = board.querySelector(".flight-board-rows");
+            const status = board.querySelector(".flight-board-status");
+            rows.replaceChildren(...cached.flights.map(createFlightRow));
+            status.textContent = "Showing cached flight data.";
+          }
+          return;
+        }
+      } catch (_) {}
+    }
     for (const board of flightBoards) {
       board.querySelector(".flight-board-status").textContent =
         "Unable to load the live board. Check Discord for updates.";
@@ -98,12 +141,7 @@ const updateFlightBoards = async () => {
   }
 };
 
-if (getFlightApiUrl() && flightBoards.length > 0) {
+if (flightBoards.length > 0) {
   updateFlightBoards();
-  setInterval(updateFlightBoards, 15_000);
-} else if (flightBoards.length > 0) {
-  for (const board of flightBoards) {
-    board.querySelector(".flight-board-status").textContent =
-      "Live flight board is not configured yet.";
-  }
+  setInterval(updateFlightBoards, FLIGHT_POLL_INTERVAL_MS);
 }

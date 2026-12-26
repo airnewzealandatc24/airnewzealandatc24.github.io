@@ -1307,13 +1307,19 @@ except ImportError:
 
 # --- CONFIGURATION ---
 TOKEN = os.getenv("DISCORD_TOKEN")
-JSONBIN_BIN_ID = os.getenv("JSONBIN_BIN_ID")
+JSONBIN_BIN_ID = os.getenv("JSONBIN_BIN_ID", "6ae1812eac6210605a581731")
 JSONBIN_API_KEY = os.getenv("JSONBIN_API_KEY")
+JSONBIN_ACCESS_KEY = os.getenv("JSONBIN_ACCESS_KEY", JSONBIN_API_KEY)
+JSONBIN_MASTER_KEY = os.getenv("JSONBIN_MASTER_KEY", JSONBIN_API_KEY)
 
 JSONBIN_URL = f"https://api.jsonbin.io/v3/b/{JSONBIN_BIN_ID}"
 HEADERS = {
     "Content-Type": "application/json",
-    "X-Master-Key": JSONBIN_API_KEY or "",
+    "X-Master-Key": JSONBIN_MASTER_KEY or "",
+}
+READ_HEADERS = {
+    "Content-Type": "application/json",
+    "X-Access-Key": JSONBIN_ACCESS_KEY or "",
 }
 
 # Channel & Server IDs
@@ -1394,6 +1400,27 @@ def create_flight_api_app() -> web.Application:
         if origin in FLIGHT_API_ALLOWED_ORIGINS:
             headers["Access-Control-Allow-Origin"] = origin
             headers["Access-Control-Allow-Methods"] = "GET, OPTIONS"
+
+        if JSONBIN_BIN_ID and (JSONBIN_ACCESS_KEY or JSONBIN_MASTER_KEY):
+            try:
+                read_headers = (
+                    {"X-Access-Key": JSONBIN_ACCESS_KEY}
+                    if JSONBIN_ACCESS_KEY
+                    else {"X-Master-Key": JSONBIN_MASTER_KEY}
+                )
+                res = await asyncio.to_thread(
+                    requests.get,
+                    f"{JSONBIN_URL}/latest",
+                    headers=read_headers,
+                    timeout=10,
+                )
+                if res.status_code == 200:
+                    record = res.json().get("record", {})
+                    if isinstance(record.get("flights"), dict):
+                        flight_data.clear()
+                        flight_data.update(record["flights"])
+            except Exception as e:
+                print(f"Flight API JSONBin refresh error: {e}", flush=True)
 
         flights = []
         for flight_id, flight in flight_data.items():
@@ -1594,11 +1621,16 @@ def generate_dispatch_briefing(flight_id: str, route: str, aircraft: str, pilot:
 # --- CLOUD STORAGE FUNCTIONS ---
 def load_data_from_cloud():
     global user_data, flight_data, route_database, group_flights_data, board_config
-    if not JSONBIN_BIN_ID or not JSONBIN_API_KEY:
+    if not JSONBIN_BIN_ID or not (JSONBIN_ACCESS_KEY or JSONBIN_MASTER_KEY):
         print("⚠️ JSONBin credentials missing! Starting with empty data.", flush=True)
         return
     try:
-        res = requests.get(f"{JSONBIN_URL}/latest", headers=HEADERS, timeout=10)
+        read_headers = (
+            {"X-Access-Key": JSONBIN_ACCESS_KEY}
+            if JSONBIN_ACCESS_KEY
+            else {"X-Master-Key": JSONBIN_MASTER_KEY}
+        )
+        res = requests.get(f"{JSONBIN_URL}/latest", headers=read_headers, timeout=10)
         if res.status_code == 200:
             record = res.json().get("record", {})
             raw_users = record.get("users", {})
