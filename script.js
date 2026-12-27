@@ -95,7 +95,9 @@ const updateFlightBoards = async () => {
       const status = board.querySelector(".flight-board-status");
       rows.replaceChildren(...flights.map(createFlightRow));
       status.textContent = flights.length
-        ? `Updated ${new Date(data.updatedAt || Date.now()).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", timeZone: "UTC", timeZoneName: "short" })}`
+        ? data.stale
+          ? `Showing cached flights (updated ${new Date(data.updatedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", timeZone: "UTC", timeZoneName: "short" })})`
+          : `Updated ${new Date(data.updatedAt || Date.now()).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", timeZone: "UTC", timeZoneName: "short" })}`
         : "No flights are listed right now.";
     }
   } catch (error) {

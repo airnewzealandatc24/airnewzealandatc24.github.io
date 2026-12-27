@@ -1,5 +1,6 @@
 const JSONBIN_BIN_ID = "6ae1812eac6210605a581731";
 const JSONBIN_URL = `https://api.jsonbin.io/v3/b/${JSONBIN_BIN_ID}/latest`;
+const FLIGHT_CACHE_TTL_SECONDS = 300;
 const ALLOWED_ORIGINS = new Set([
   "https://airnewzealandatc24.github.io",
   "http://127.0.0.1:8765",
@@ -48,6 +49,58 @@ function jsonResponse(payload, status, headers) {
   });
 }
 
+function cacheRequest(request) {
+  return new Request(new URL("/__flight-data-cache", request.url));
+}
+
+async function getCachedFlights(request) {
+  try {
+    const cached = await caches.default.match(cacheRequest(request));
+    if (!cached) {
+      return null;
+    }
+
+    const entry = await cached.json();
+    if (
+      Date.now() - entry.savedAt > FLIGHT_CACHE_TTL_SECONDS * 1000 ||
+      !Array.isArray(entry.payload?.flights)
+    ) {
+      return null;
+    }
+    return entry.payload;
+  } catch (error) {
+    console.error("Could not read the flight cache:", error);
+    return null;
+  }
+}
+
+async function saveCachedFlights(request, payload) {
+  try {
+    await caches.default.put(
+      cacheRequest(request),
+      new Response(JSON.stringify({ savedAt: Date.now(), payload }), {
+        headers: {
+          "Cache-Control": `public, max-age=${FLIGHT_CACHE_TTL_SECONDS}`,
+          "Content-Type": "application/json; charset=utf-8",
+        },
+      }),
+    );
+  } catch (error) {
+    console.error("Could not save the flight cache:", error);
+  }
+}
+
+function unavailableResponse(headers, cachedFlights) {
+  if (cachedFlights) {
+    return jsonResponse({ ...cachedFlights, stale: true }, 200, headers);
+  }
+  return jsonResponse(
+    { error: "Flight data is temporarily unavailable" },
+    502,
+    headers,
+  );
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -66,6 +119,7 @@ export default {
       return jsonResponse({ error: "Flight data is not configured" }, 503, headers);
     }
 
+    const cachedFlights = await getCachedFlights(request);
     let response;
     try {
       response = await fetch(JSONBIN_URL, {
@@ -73,11 +127,11 @@ export default {
       });
     } catch (error) {
       console.error("JSONBin request failed:", error);
-      return jsonResponse({ error: "Flight data is temporarily unavailable" }, 502, headers);
+      return unavailableResponse(headers, cachedFlights);
     }
     if (!response.ok) {
       console.error(`JSONBin returned HTTP ${response.status}`);
-      return jsonResponse({ error: "Flight data is temporarily unavailable" }, 502, headers);
+      return unavailableResponse(headers, cachedFlights);
     }
 
     let record;
@@ -86,10 +140,10 @@ export default {
       record = payload.record;
     } catch (error) {
       console.error("JSONBin returned invalid JSON:", error);
-      return jsonResponse({ error: "Flight data is temporarily unavailable" }, 502, headers);
+      return unavailableResponse(headers, cachedFlights);
     }
     if (!record || typeof record.flights !== "object" || record.flights === null || Array.isArray(record.flights)) {
-      return jsonResponse({ error: "Flight data has an invalid format" }, 502, headers);
+      return unavailableResponse(headers, cachedFlights);
     }
 
     const flights = [];
@@ -109,10 +163,8 @@ export default {
       });
     }
 
-    return jsonResponse(
-      { flights, updatedAt: new Date().toISOString() },
-      200,
-      headers,
-    );
+    const flightPayload = { flights, updatedAt: new Date().toISOString() };
+    await saveCachedFlights(request, flightPayload);
+    return jsonResponse(flightPayload, 200, headers);
   },
 };
